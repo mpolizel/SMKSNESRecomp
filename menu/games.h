@@ -118,7 +118,7 @@ static const GameDef g_game = {
 #elif defined(GAME_SMK)
 static const GameDef g_game = {
     "SUPER MARIO KART", NULL, "SUPER MARIO KART", "Super Mario Kart Recomp",
-    "SuperMarioKartSNESRecomp.exe", "mpolizel/SMKSNESRecomp", "0.2.3", 0xcd80db86u,
+    "SuperMarioKartSNESRecomp.exe", "mpolizel/SMKSNESRecomp", "0.2.4", 0xcd80db86u,
     2, NULL, NULL, "saves/save.srm",
     NULL, NULL, NULL, NULL, 0, NULL, NULL,
     {216, 48, 40}, {120, 16, 16}, {96, 96, 112},
