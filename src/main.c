@@ -44,6 +44,7 @@
 
 #include "config.h"
 #include "smk_update.h"
+#include "smk_achievements.h"
 #include <string.h>
 
 #ifdef RECOMP_LAUNCHER
@@ -177,6 +178,9 @@ static void SmkAfterConfig(void)
     SmkUpdateCheckOnStart(SNES_GAME_VERSION);
 }
 
+static void SmkRomLoaded(const uint8_t *rom, size_t size) { (void)rom; (void)size; SmkAchStart(); }
+static void SmkAfterFrame(const SnesDesktopHostFrameStats *stats) { (void)stats; SmkAchFrame(); }
+
 static const SnesDesktopHostGame kGameHost = {
     .display_name        = "Super Mario Kart",
     .window_title        = "Super Mario Kart",
@@ -190,6 +194,9 @@ static const SnesDesktopHostGame kGameHost = {
     .num_players         = 2,
     .shader_supported    = 1,
     .after_config        = SmkAfterConfig,
+    .on_rom_loaded       = SmkRomLoaded,
+    .after_run_frame     = SmkAfterFrame,
+    .on_shutdown         = SmkAchStop,
 #ifdef RECOMP_LAUNCHER
     .configure_launcher  = SmkConfigureLauncher,
 #endif
